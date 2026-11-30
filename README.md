@@ -1,23 +1,38 @@
 # solnair-site
 
-The Solnair Automation landing page, live at https://solnairautomation.com (hosted on Netlify).
+The Solnair Automation website, live at https://solnairautomation.com (hosted on Netlify).
 
-## Files
+## Pages
 
-- `index.html`: the whole page (layout, styles and the small script for the calculator, booking buttons and videos)
-- `favicon.svg`: the green sun icon in the browser tab
+Each tab in the menu is its own folder with an `index.html`:
+
+| Tab | File | URL |
+| --- | --- | --- |
+| Home | `index.html` | `/` |
+| Systems | `systems/index.html` | `/systems/` |
+| Process | `process/index.html` | `/process/` |
+| Demos | `demos/index.html` | `/demos/` |
+| About | `about/index.html` | `/about/` |
+| Contact | `contact/index.html` | `/contact/` |
+
+Shared files:
+
+- `assets/site.css`: the look for every page (colors, fonts, buttons, cards)
+- `assets/site.js`: booking buttons, Loom videos and the missed-call calculator
+- `favicon.svg`, `favicon.ico` and `brand/`: logo kit and icons
 
 ## The lines you edit
 
-Near the bottom of `index.html`, under `EDIT THESE TWO LINES`:
+At the top of `assets/site.js`, under `EDIT THESE LINES`:
 
 - `BOOKING_URL`: the booking page every "Book" button opens
-- `LOOM_EMBED_URL`: the main demo video (leave empty and the demo section stays hidden)
-- `LOOM_LIBRARY`: one slot per system for the demo library lower on the page (empty slots stay hidden)
+- `LOOM_LIBRARY`: one slot per system. Paste a Loom embed link (`https://www.loom.com/embed/VIDEO_ID`) and that video appears on the Demos page. Filling in `missed-call` also shows the demo on the home page.
 
-Loom links must be the embed form: `https://www.loom.com/embed/VIDEO_ID`.
+## Design
+
+- Background `#FAF9F5`, text `#141413`, signature green `#2F9474` (buttons use the deeper `#247A5F` so white text stays readable)
+- Headlines: Source Serif 4 at weight 600. Everything else: Inter. Logo: the logo kit SVGs.
 
 ## Publishing
 
-Netlify publishes this repo automatically once it is linked to the `solnair` project
-(no build command, publish directory `/`). Every commit to `main` goes live.
+Netlify publishes this repo automatically (no build command, publish directory `/`). Every commit to `main` goes live.
