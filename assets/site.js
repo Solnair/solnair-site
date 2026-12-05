@@ -13,6 +13,20 @@ const LOOM_LIBRARY = {
 };
 /* ============================ */
 
+// Mobile menu: the Menu button opens and closes the tab list
+(function () {
+  var header = document.querySelector(".site-header");
+  var btn = document.querySelector(".menu-toggle");
+  if (!header || !btn) return;
+  function setOpen(open) {
+    header.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); } });
+  document.querySelectorAll("#main-nav a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+})();
+
 // Booking buttons open the booking page in a new tab (without JavaScript they go to the Contact page)
 if (BOOKING_URL) {
   document.querySelectorAll("a[data-booking]").forEach(function (a) {
