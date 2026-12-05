@@ -1,5 +1,5 @@
 /* ===== EDIT THESE LINES ===== */
-const BOOKING_URL = "https://calendar.app.google/Z9TKyFzgQheoPR7k8";  // your booking page (Google Calendar appointment page, Calendly, etc.)
+const BOOKING_URL = "https://cal.com/solnair/discovery-call";  // Cal.com Discovery Call booking page
 
 // Loom embed links, one per system: https://www.loom.com/embed/VIDEO_ID
 // Leave a slot empty and it shows "Walkthrough coming soon" (the home page demo stays hidden until "missed-call" is filled in).
