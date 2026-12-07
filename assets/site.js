@@ -45,17 +45,56 @@ document.querySelectorAll("[data-loom]").forEach(function (slot) {
   if (section) section.hidden = false;
 });
 
-// Missed-call calculator (home page)
+// Missed-call calculator (home page): each slider has a number box beside it, kept in sync.
+// The number box can go past the slider's top end (a $12,000 job still counts); the slider just stays at max.
 (function () {
-  var c = document.getElementById("calls"), v = document.getElementById("value"), r = document.getElementById("rate");
-  var money = document.getElementById("calc-money"), jobs = document.getElementById("calc-jobs");
-  if (!c || !v || !r) return;
-  function n(el) { var x = parseFloat(el.value); return isNaN(x) || x < 0 ? 0 : x; }
-  function update() {
-    var j = n(c) * 52 / 12 * n(r) / 100;
-    jobs.textContent = j < 10 ? j.toFixed(1) : String(Math.round(j));
-    money.textContent = "$" + Math.round(j * n(v)).toLocaleString("en-US");
+  var ids = ["calls", "value", "rate"];
+  var money = document.getElementById("calc-money"), jobs = document.getElementById("calc-jobs"), year = document.getElementById("calc-year"), peek = document.getElementById("calc-peek");
+  var f = {};
+  for (var i = 0; i < ids.length; i++) {
+    var s = document.getElementById(ids[i]), b = document.getElementById(ids[i] + "-num");
+    if (!s || !b) return;
+    f[ids[i]] = { slider: s, box: b };
   }
-  [c, v, r].forEach(function (el) { el.addEventListener("input", update); });
+  function dollars(x) { return "$" + Math.round(x).toLocaleString("en-US"); }
+  function say(id, x) {
+    if (id === "value") return dollars(x);
+    if (id === "rate") return x + " percent";
+    return x + " calls a week";
+  }
+  function num(id) {
+    var x = parseFloat(f[id].box.value);
+    if (isNaN(x) || x < 0) return 0;
+    return id === "rate" ? Math.min(x, 100) : x;
+  }
+  function paint(id) {
+    var s = f[id].slider, min = +s.min, max = +s.max;
+    var x = Math.min(Math.max(num(id), min), max);
+    s.style.setProperty("--pct", ((x - min) / (max - min) * 100) + "%");
+    s.setAttribute("aria-valuetext", say(id, num(id)));
+  }
+  function update() {
+    var j = num("calls") * 52 / 12 * num("rate") / 100;
+    jobs.textContent = j < 10 ? j.toFixed(1) : String(Math.round(j));
+    money.textContent = dollars(j * num("value"));
+    if (year) year.textContent = dollars(j * num("value") * 12);
+    if (peek) peek.textContent = money.textContent;
+  }
+  ids.forEach(function (id) {
+    var s = f[id].slider, b = f[id].box;
+    s.addEventListener("input", function () { b.value = s.value; paint(id); update(); });
+    b.addEventListener("input", function () {
+      var x = parseFloat(b.value);
+      if (!isNaN(x)) s.value = Math.min(Math.max(x, +s.min), +s.max);
+      paint(id); update();
+    });
+    b.addEventListener("change", function () {
+      if (b.value === "" || isNaN(parseFloat(b.value))) b.value = s.value;
+      else b.value = String(num(id));
+      paint(id); update();
+    });
+    b.addEventListener("focus", function () { b.select(); });
+    paint(id);
+  });
   update();
 })();

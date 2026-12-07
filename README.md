@@ -18,7 +18,7 @@ Each tab in the menu is its own folder with an `index.html`:
 Shared files:
 
 - `assets/site.css`: the look for every page (colors, fonts, buttons, cards)
-- `assets/site.js`: booking buttons, Loom videos and the missed-call calculator
+- `assets/site.js`: booking buttons, Loom videos and the missed-call calculator (sliders synced with number boxes)
 - `favicon.svg`, `favicon.ico` and `brand/`: logo kit and icons
 
 ## The lines you edit

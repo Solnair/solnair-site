@@ -71,15 +71,16 @@
 <div class="calc">
 <div class="calc-form">
 <h3>Your numbers</h3>
-<p class="muted">Example numbers. Change them to match your business.</p>
-<div class="field"><label for="calls">Missed calls in a week</label><div class="field-row"><input id="calls" type="number" min="0" step="1" value="5" inputmode="numeric"><span>calls</span></div></div>
-<div class="field"><label for="value">Average job value</label><div class="field-row"><input id="value" type="number" min="0" step="25" value="350" inputmode="numeric"><span>dollars</span></div></div>
-<div class="field"><label for="rate">Missed callers who'd book if you got back fast</label><div class="field-row"><input id="rate" type="number" min="0" max="100" step="5" value="30" inputmode="numeric"><span>percent</span></div></div>
+<p class="muted">Drag the sliders, or tap a number to type it in.</p>
+<div class="slider-field"><div class="slider-top"><label for="calls">Missed calls in a week</label><div class="slider-value"><input id="calls-num" type="number" min="0" step="any" value="5" inputmode="numeric" aria-label="Missed calls in a week: type an exact number"><span class="unit">calls</span></div></div><input id="calls" class="slider" type="range" min="0" max="50" step="1" value="5"><div class="slider-scale" aria-hidden="true"><span>0</span><span>50+</span></div></div>
+<div class="slider-field"><div class="slider-top"><label for="value">Average job value</label><div class="slider-value"><span class="unit">$</span><input id="value-num" type="number" min="0" step="any" value="350" inputmode="numeric" aria-label="Average job value: type an exact number"></div></div><input id="value" class="slider" type="range" min="50" max="5000" step="25" value="350"><div class="slider-scale" aria-hidden="true"><span>$50</span><span>$5,000+</span></div></div>
+<div class="slider-field"><div class="slider-top"><label for="rate">Missed callers who'd book if you got back fast</label><div class="slider-value"><input id="rate-num" type="number" min="0" max="100" step="any" value="30" inputmode="numeric" aria-label="Missed callers who'd book if you got back fast: type an exact number"><span class="unit">%</span></div></div><input id="rate" class="slider" type="range" min="0" max="100" step="5" value="30"><div class="slider-scale" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
+<div class="calc-peek" aria-hidden="true"><span>Work at risk each month</span><b id="calc-peek">$0</b></div>
 </div>
 <div class="calc-result" aria-live="polite">
 <div class="calc-label">Work at risk each month</div>
 <div class="calc-money" id="calc-money">$0</div>
-<p>That's about <b><span id="calc-jobs">0</span> jobs</b> a month from people who already called you.</p>
+<p>That's about <b><span id="calc-jobs">0</span> jobs</b> a month from people who already called you, or <b id="calc-year">$0</b> a year.</p>
 <p>Missed-call text-back is built to win those back.</p>
 <div><a class="btn btn-light" href="/contact/" data-booking>Talk through your numbers</a></div>
 </div>
