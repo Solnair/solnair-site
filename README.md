@@ -11,7 +11,6 @@ Each tab in the menu is its own folder with an `index.html`:
 | Home | `index.html` | `/` |
 | Systems | `systems/index.html` | `/systems/` |
 | Process | `process/index.html` | `/process/` |
-| Demos | `demos/index.html` | `/demos/` |
 | About | `about/index.html` | `/about/` |
 | Contact | `contact/index.html` | `/contact/` |
 
@@ -26,7 +25,7 @@ Shared files:
 At the top of `assets/site.js`, under `EDIT THESE LINES`:
 
 - `BOOKING_URL`: the booking page every "Book" button opens
-- `LOOM_LIBRARY`: one slot per system. Paste a Loom embed link (`https://www.loom.com/embed/VIDEO_ID`) and that video appears on the Demos page. Filling in `missed-call` also shows the demo on the home page.
+- `LOOM_LIBRARY`: not used on any page right now. The Demos tab was removed on Dec 8, 2026: we send each prospect their own Loom after the discovery call instead. `/demos/` redirects to `/systems/` (see `_redirects`).
 
 ## Design
 
